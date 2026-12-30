@@ -1,7 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
+import heroPhoto from "@/assets/bottles/hero.webp";
+import artists from "@/assets/event/artists.webp";
+import paper from "@/assets/event/paper.svg";
+import title from "@/assets/event/title.svg";
+import xp from "@/assets/event/xp.svg";
+import Bubbles from "@/components/Bubbles";
 import Countdown from "@/components/Countdown";
 import Menu from "@/components/Menu";
 import MusicPlayer from "@/components/MusicPlayer";
+import PageFade from "@/components/PageFade";
 import ScrollReveal from "@/components/ScrollReveal";
 import {
   CONTACT,
@@ -11,11 +19,15 @@ import {
   PAYMENT_ENABLED,
   PICKUP_STEPS,
   SOCIALS,
+  TICKETS,
   fullAddress,
   siteUrl,
   ticketsUrl,
 } from "@/content/event";
 import { normalizeCode } from "@/lib/promo";
+
+const cheapestBottle = Math.min(...MENU.map((item) => item.bottle));
+const cheapestGlass = Math.min(...MENU.flatMap((item) => item.glass ?? []));
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
@@ -41,134 +53,155 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         addressCountry: EVENT.venue.country,
       },
     },
-    image: [`${siteUrl}/opengraph-image`],
+    image: [`${siteUrl}/opengraph-image.jpg`],
     organizer: { "@type": "Organization", name: EVENT.organizer, url: siteUrl },
   };
 
   return (
-    <>
+    <PageFade>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <MusicPlayer />
       <ScrollReveal />
 
-      <header className="hero halftone relative overflow-hidden px-5 pt-20 pb-14 text-center sm:pt-24">
-        <p className="mx-auto mb-4 inline-block -rotate-2 border-3 border-navy bg-navy px-3 py-1 font-bold uppercase tracking-widest text-lime">
-          {EVENT.dateLabel} · {EVENT.timeLabel}
-        </p>
-        <h1 className="comic text-6xl text-white sm:text-8xl lg:text-9xl">
-          The <span className="text-lime">2027</span>
-          <br />
-          Take Over
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl text-lg font-semibold">
-          Reserve a glass or bottle of champagne for the night. Check your promo code and see the menu before pre-orders open.
-        </p>
-        <p className="mt-2 font-bold uppercase tracking-wider">
-          {EVENT.venue.name}, {EVENT.venue.city} · Hosted by {EVENT.host}
-        </p>
-        <div className="mt-6 flex justify-center">
-          <Countdown target={EVENT.startsAt} />
-        </div>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <a href="#champagne" className="btn-ticket">
-            Explore the champagne menu
+      <div className="sticky top-0 z-40 bg-night text-white">
+        <div className="wrap flex h-16 items-center justify-between gap-6">
+          <a href="#top" className="flex items-center gap-3 font-cond text-xl font-semibold whitespace-nowrap">
+            <Image src={xp} alt={EVENT.organizer} className="h-8 w-auto" />
+            {EVENT.name}
           </a>
-          {ticketsUrl && (
-            <a href={ticketsUrl} target="_blank" rel="noopener noreferrer" className="btn-ticket bg-white!">
-              Get tickets
-            </a>
-          )}
+          <nav aria-label="Main" className="hidden gap-8 md:flex">
+            <a href="#champagne" className="nav-link">Champagne</a>
+            <a href="#pickup" className="nav-link">Pickup</a>
+            <a href="#lineup" className="nav-link">Lineup</a>
+            <a href="#venue" className="nav-link">Venue</a>
+          </nav>
+          <MusicPlayer />
+        </div>
+      </div>
+
+      <header id="top" className="hero">
+        <div className="hero-photo">
+          <Image src={heroPhoto} alt="Close-up of a Moët & Chandon bottle next to two champagne flutes" fill preload sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover object-[12%_50%]" />
+          <Bubbles />
+        </div>
+        <div className="hero-red poster-red" aria-hidden="true" />
+        <div className="wrap hero-text">
+          <h1>
+            <Image src={title} alt={EVENT.name} preload className="hero-title" />
+          </h1>
+          <div className="hero-rest">
+            <p className="max-w-lg text-xl leading-normal">
+              Reserve your champagne ahead of the party and pick it up at the bar. Glasses from ${cheapestGlass}, bottles from ${cheapestBottle}.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#champagne" className="btn btn-white">View the champagne list</a>
+              {ticketsUrl && (
+                <a href={ticketsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">Get tickets</a>
+              )}
+            </div>
+            <dl className="hero-facts">
+              <div><dt>Date</dt><dd>{EVENT.dateLabel}<br />{EVENT.timeLabel}</dd></div>
+              <div><dt>Venue</dt><dd>{EVENT.venue.name}, {EVENT.venue.city}<br />19+ with photo ID</dd></div>
+              <div><dt>Tickets on Eventbrite</dt><dd>{TICKETS.map((t, i) => <span key={t.name} className="whitespace-nowrap">{t.name} ${t.price}{i < TICKETS.length - 1 && ", "}</span>)}</dd></div>
+              <div><dt>Starts in</dt><dd><Countdown target={EVENT.startsAt} /></dd></div>
+            </dl>
+          </div>
         </div>
       </header>
 
       <main>
-        <section id="champagne" className="scroll-mt-4 bg-cream px-5 py-16 text-navy sm:py-20">
-          <div className="mx-auto max-w-5xl">
-            <h2 className="reveal-on-scroll comic mb-8 text-5xl text-poster-red sm:text-7xl">Pop the bottle</h2>
-            <Menu
-              items={MENU}
-              currency={CURRENCY}
-              initialCode={initialCode}
-              paymentEnabled={PAYMENT_ENABLED}
-            />
-          </div>
+        <section id="champagne" className="wrap py-20 sm:py-28">
+          <Menu
+            items={MENU}
+            currency={CURRENCY}
+            initialCode={initialCode}
+            paymentEnabled={PAYMENT_ENABLED}
+            contact={CONTACT}
+          />
         </section>
 
-        <section id="pickup" className="bg-sand px-5 py-16 text-navy sm:py-20">
-          <div className="mx-auto max-w-5xl">
-            <h2 className="reveal-on-scroll comic mb-8 text-5xl text-poster-red sm:text-7xl">How your order works</h2>
-            <ol className="pickup-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <section id="pickup" className="bg-surface py-20 sm:py-28">
+          <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.6fr]">
+            <h2 data-reveal className="h2 fade">Ordering and pickup</h2>
+            <ol>
               {PICKUP_STEPS.map((s, i) => (
-                <li key={s.title} className="pickup-card reveal-on-scroll bg-white p-5">
-                  <span className="pickup-step-number" aria-hidden="true">{i + 1}</span>
-                  <h3 className="mt-4 font-display text-2xl uppercase tracking-wide">{s.title}</h3>
-                  <p className="mt-1">{s.text}</p>
+                <li key={s.title} data-reveal className="step">
+                  <span className="text-lg font-semibold text-red-dark tabular-nums" aria-hidden="true">{i + 1}</span>
+                  <h3 className="font-cond text-2xl font-semibold leading-tight">{s.title}</h3>
+                  <p className="text-lg text-ink/80">{s.text}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section id="venue" className="halftone bg-cream px-5 py-16 sm:py-20">
-          <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
-            <div className="venue-card reveal-on-scroll">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-poster-red">Ottawa · New Year&apos;s Eve</p>
-              <h2 className="comic text-5xl sm:text-6xl">The spot</h2>
-              <p className="mt-6 font-display text-3xl uppercase">{EVENT.venue.name}</p>
-              <p className="mt-1 text-lg text-navy/75">{fullAddress}</p>
-              <div className="mt-6 border-t border-navy/10 pt-5">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-navy/55">On the decks</p>
-                <p className="mt-2 font-semibold">{EVENT.lineup.join(" · ")}</p>
-              </div>
+        <section id="lineup" className="wrap grid items-center gap-x-16 gap-y-10 py-20 sm:py-28 lg:grid-cols-[1.65fr_1fr]">
+          <div data-reveal className="artists poster-red">
+            <Image src={artists} alt="The artists from the event poster" sizes="(min-width: 1024px) 800px, 100vw" className="artists-photo" />
+            <Image src={paper} alt="" className="artists-paper" />
+          </div>
+          <div>
+            <h2 data-reveal className="h2 fade">Lineup</h2>
+            <ul className="mt-6">
+              {[...EVENT.lineup, { name: EVENT.host, role: "host" }].map((artist) => (
+                <li key={artist.name} data-reveal className="act">
+                  <span className="line font-cond text-[2.4rem] font-semibold leading-none xl:text-[2.75rem]"><span>{artist.name}</span></span>
+                  <span className="text-lg font-medium text-red">{artist.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="venue" className="grid bg-night text-white lg:grid-cols-2">
+          <div data-reveal className="fade flex flex-col justify-center px-5 py-20 sm:px-8 lg:py-32 lg:pl-[max(2rem,calc(50vw-40rem))]">
+            <p className="text-lg text-white/80">Ottawa · New Year&apos;s Eve</p>
+            <h2 className="h2 mt-2 text-green">{EVENT.venue.name}</h2>
+            <p className="mt-4 text-xl">{fullAddress}</p>
+            <div className="mt-8">
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ticket mt-6 text-xl"
+                className="btn"
               >
                 Get directions
               </a>
             </div>
-            <div className="venue-map reveal-on-scroll aspect-video overflow-hidden">
-              <iframe
-                title={`Map of ${EVENT.venue.name}`}
-                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-                className="h-full w-full"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
           </div>
+          <iframe
+            title={`Map of ${EVENT.venue.name}`}
+            src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+            className="block h-80 w-full bg-surface lg:h-full lg:min-h-[34rem]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </section>
       </main>
 
-      <footer className="border-t-3 border-navy bg-navy px-5 py-10">
-        <div className="mx-auto flex max-w-5xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-display text-2xl text-lime">{EVENT.name}</p>
-            <p className="text-sm text-white/70">
-            Presented by {EVENT.organizer}
-            {CONTACT.email && <> · <a className="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}
-            </p>
-          </div>
-          <ul className="flex gap-4 font-bold uppercase tracking-wider">
-            {SOCIALS.map((s) => (
-              <li key={s.label}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-lime">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <ul className="flex gap-4 text-sm text-white/70">
-            <li><Link href="/legal" className="hover:text-white">Legal notice</Link></li>
-            <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
+      <footer className="border-t border-white/15 bg-night py-12 text-white/75">
+        <div className="wrap flex flex-wrap items-baseline justify-between gap-x-12 gap-y-5">
+          <p>
+            <span className="font-semibold text-white">{EVENT.name}</span>, presented by {EVENT.organizer}
+            {CONTACT.email && <>, <a className="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}
+          </p>
+          {SOCIALS.length > 0 && (
+            <ul className="flex gap-6">
+              {SOCIALS.map((s) => (
+                <li key={s.label}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-white">{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul className="flex gap-6">
+            <li><Link href="/legal" className="hover:text-white hover:underline">Legal notice and photo credits</Link></li>
+            <li><Link href="/privacy" className="hover:text-white hover:underline">Privacy</Link></li>
           </ul>
         </div>
       </footer>
-    </>
+    </PageFade>
   );
 }
