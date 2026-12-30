@@ -7,9 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test tests/promo.test.ts",
-    "db:setup": "node --env-file-if-exists=.env.local scripts/db-setup.mjs",
-    "hash-password": "node scripts/hash-password.mjs"
+    "test": "node --experimental-strip-types --test tests/promo.test.ts"
   },
   "dependencies": {
     "next": "16.5.3",
