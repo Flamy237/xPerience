@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   const code = normalizeCode(body?.code);
   if (!code) return NextResponse.json({ ok: false, message: "Please enter a valid code." }, { status: 400 });
 
-  const rule = findRule(parsePromoCodes(process.env.PROMO_CODES ?? "TAKEOVER2027:10%"), code);
+  const rule = findRule(parsePromoCodes(process.env.PROMO_CODES), code);
   if (!rule) return NextResponse.json({ ok: false, message: "This code doesn't exist." });
   return NextResponse.json({ ok: true, code: rule.code, type: rule.type, value: rule.value });
 }

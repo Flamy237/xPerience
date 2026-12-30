@@ -21,11 +21,8 @@ export const EVENT = {
 
 export const CURRENCY = "CAD";
 
-// Le paiement en ligne n'est pas encore branché : les boutons affichent « Coming soon ».
+// Le paiement reste désactivé jusqu'à la configuration du prestataire.
 export const PAYMENT_ENABLED = false;
-
-// Code mis en avant sur la page (il doit exister dans PROMO_CODES, voir .env.example).
-export const FEATURED_CODE = "TAKEOVER2027"; // PROVISOIRE
 
 export type Item = {
   id: string;
@@ -46,26 +43,23 @@ export const MENU: Item[] = [
 
 // Retrait à la soirée
 export const PICKUP_STEPS = [
-  { title: "Pre-order online", text: "Pick your glass or bottle and apply your promo code before the party." },
-  { title: "Get your QR code", text: "Your confirmation email has an order number and a QR code. Screenshot it, the venue can be busy on signal." },
-  { title: "Skip the line", text: "Go to the Pre-order counter at the bar. Show your QR code and an ID matching the name on the order. You must be 19+." },
-  { title: "Cheers", text: "Glasses are served right away. Bottles come to you with ice and glasses. Pick up anytime before 1 AM." },
+  { title: "Choose your champagne", text: "Select a glass or bottle and the quantity you would like to reserve." },
+  { title: "Apply your promo code", text: "Enter your promoter's code before checkout to see the discount on your order." },
+  { title: "Complete payment", text: "Pay online to confirm your pre-order. Keep your order confirmation handy for pickup." },
+  { title: "Collect at the lounge", text: "On January 1, show your order confirmation and valid photo ID to the bar team at Guvnor Lounge. The event runs from 8 PM to 3 AM." },
 ];
 
 export const CONTACT = {
-  email: "contact@example.com", // PROVISOIRE
+  email: null as string | null,
 };
 
 export const SOCIALS: { label: string; url: string }[] = [
-  // PROVISOIRE : liens des comptes de Xperience
-  { label: "Instagram", url: "https://instagram.com/" },
-  { label: "TikTok", url: "https://tiktok.com/" },
-  { label: "Facebook", url: "https://facebook.com/" },
+  // Add the organizer's confirmed social profiles here.
 ];
 
 export const LEGAL = {
   company: "Xperience", // PROVISOIRE : nom légal
-  contact: "contact@example.com", // PROVISOIRE
+  contact: null as string | null,
   hostingProvider: "Vercel Inc. (https://vercel.com)",
 };
 
