@@ -1,52 +1,43 @@
-# The 2027 Take Over
+# The 2027 Take Over : précommande de champagne
 
-Site de la soirée « The 2027 Take Over » (Xperience), le 1er janvier 2027 au Guvnor Lounge, Ottawa.
-Une page en anglais, des codes promo vérifiés côté serveur puis transmis à Eventbrite, et un espace d'administration.
+Page simple pour la soirée « The 2027 Take Over » (Xperience), le 1er janvier 2027 au Guvnor Lounge, Ottawa.
+Elle pousse les invités à précommander un verre ou une bouteille de champagne avec un code promo.
 
-**Technique :** Next.js 16 (App Router) + PostgreSQL (Neon), hébergé sur Vercel. Aucune donnée bancaire sur le site : le paiement se fait sur Eventbrite.
+**Technique :** Next.js 16, sans base de données, hébergé sur Vercel.
+La version complète (billets Eventbrite, codes promo en base, espace admin) est gardée sur la branche `version-complete`.
 
-## Ce qui est fait
+## Ce que fait la page
 
-- **Page publique** (`/`) : accueil avec compte à rebours, la soirée, les artistes, les billets, le lieu (carte + itinéraire), les infos pratiques, le pied de page. Bouton « Get tickets » toujours visible sur mobile. Après la soirée, les boutons d'achat laissent place à un message de remerciement.
-- **Codes promo** : le visiteur choisit son tarif, saisit son code, voit l'ancien prix, la réduction et le nouveau prix. « Get tickets » passe par `/go`, qui compte le clic et redirige vers Eventbrite avec `?discount=CODE`.
-  - Code insensible à la casse, pourcentage ou montant fixe (jamais sous 0 $), un ou plusieurs tarifs, dates de début et de fin en heure d'Ottawa, partenaire, actif ou désactivé.
-  - Messages distincts : code inconnu, expiré, pas encore actif, désactivé, non valable pour ce tarif.
-  - 10 essais max par visiteur toutes les 10 minutes (anti-devinette).
-  - Lien partageable qui préremplit le code : `https://LE-SITE/?code=BANZZ10#tickets`.
-- **Administration** (`/admin`) : connexion par e-mail et mot de passe (hash bcrypt, 5 essais / 15 min), création, modification, désactivation et suppression des codes, compteurs de validations et de clics par code, statut et prix de chaque tarif, lien Eventbrite.
-- **Référencement et partage** : titre, description, données structurées « Event », image d'aperçu générée (`/opengraph-image`), `robots.txt`, `sitemap.xml`.
+- **Accueil :** titre, date, lieu, compte à rebours, bouton vers la carte (et vers Eventbrite si le lien est renseigné).
+- **Musique :** une boucle originale de 10 secondes, jouée par le navigateur (aucun fichier audio, aucun droit à payer). Elle démarre avec le bouton « Play » en haut à droite, car les navigateurs bloquent le son au chargement. Elle se coupe si on change d'onglet.
+- **Carte du champagne :** prix au verre et à la bouteille. Le code promo s'applique à toute la carte et affiche l'ancien et le nouveau prix.
+- **Paiement :** pas encore branché. Les boutons affichent « Coming soon » (`PAYMENT_ENABLED` dans `src/content/event.ts`).
+- **Retrait à la soirée :** les 4 étapes expliquées sur la page (voir plus bas).
+- **Lien partageable** qui préremplit le code : `https://LE-SITE/?code=TAKEOVER2027#champagne`.
 
-## Contenus provisoires à remplacer
+## À modifier
 
-Tous les textes sont dans **`src/content/event.ts`** (lignes marquées `PROVISOIRE`) :
+- **Carte et prix** (exemples pour l'instant), textes, contact, réseaux : `src/content/event.ts`.
+- **Codes promo :** variable `PROMO_CODES`, par exemple `TAKEOVER2027:10%,BANZZ:5$` (`%` = pourcentage, `$` = montant fixe). Sans cette variable, seul `TAKEOVER2027` à 10 % fonctionne. Les codes sont vérifiés côté serveur, ils n'apparaissent pas dans le code de la page.
+- **Lien billets :** variable `NEXT_PUBLIC_EVENTBRITE_URL` (facultative).
 
-- Affiche ou logo : déposer le fichier dans `public/` et renseigner `POSTER_IMAGE`.
-- Photos des artistes (détourées, noir et blanc) : `public/artists/` puis le champ `image` de chaque artiste.
-- Textes de présentation, questions fréquentes (âge, tenue, remboursement), contact, réseaux sociaux, mentions légales.
+## Retrait des commandes à la soirée
 
-Les prix, le tarif en vente et le lien Eventbrite se changent dans l'admin, pas dans le code.
+Quand le paiement sera branché, la confirmation envoyée par e-mail contiendra un numéro de commande et un QR code.
+À la soirée, un comptoir « Pre-order » au bar : l'invité montre son QR code et une pièce d'identité au même nom (19 ans minimum en Ontario).
+Le barman vérifie la commande sur la liste des paiements, la coche et sert. Les bouteilles arrivent avec seau et verres. Retrait possible jusqu'à 1 h.
 
 ## Lancer en local
 
 ```bash
 npm install
-cp .env.example .env.local     # puis remplir les valeurs
-npm run hash-password -- "UnMotDePasseLong"   # copier la ligne obtenue dans .env.local
-npm run db:setup               # crée les tables
-npm run dev                    # http://localhost:3000
-npm test                       # tests de la logique des codes promo
+cp .env.example .env.local
+npm run dev        # http://localhost:3000
+npm test           # tests des codes promo
 ```
 
-## Mettre en ligne (Vercel + Neon)
+## Mettre en ligne sur Vercel
 
-1. Importer le dépôt GitHub dans Vercel (« Add New… > Project »).
-2. Dans le projet Vercel, onglet **Storage** : créer une base **Neon** et la relier au projet. Vercel ajoute `DATABASE_URL` tout seul.
-3. Dans **Settings > Environment Variables**, ajouter `NEXT_PUBLIC_SITE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` et `SESSION_SECRET` (voir `.env.example`).
-4. Créer les tables une fois : en local, mettre la `DATABASE_URL` de Neon dans `.env.local` puis `npm run db:setup`.
-5. Redéployer, puis brancher le nom de domaine dans **Settings > Domains**.
-
-## Avant la mise en ligne
-
-- Créer chaque code promo **à l'identique** dans Eventbrite (le site vérifie, Eventbrite applique et encaisse). Le nombre maximal d'utilisations se règle dans Eventbrite.
-- Tester un vrai lien `/go` avec un code : il doit arriver appliqué sur Eventbrite.
-- Vérifier l'aperçu de partage avec le débogueur de partage de Facebook.
+1. Vercel > Add New > Project > importer le dépôt GitHub (Next.js est détecté).
+2. Settings > Environment Variables : `NEXT_PUBLIC_SITE_URL`, `PROMO_CODES`, et si besoin `NEXT_PUBLIC_EVENTBRITE_URL`.
+3. Deploy. Puis Settings > Domains pour brancher le nom de domaine, et mettre à jour `NEXT_PUBLIC_SITE_URL`.

@@ -6,7 +6,7 @@ import "./globals.css";
 const bangers = Bangers({ variable: "--font-bangers", weight: "400", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
-const description = `${EVENT.dateLabel}, ${EVENT.timeLabel} at ${EVENT.venue.name}, ${fullAddress}. Live drums by Banzz, hosted by ${EVENT.host}. Get your tickets now.`;
+const description = `Pre-order your champagne for ${EVENT.name}: ${EVENT.dateLabel}, ${EVENT.timeLabel} at ${EVENT.venue.name}, ${fullAddress}. Use your promo code and skip the line.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

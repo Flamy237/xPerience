@@ -23,7 +23,7 @@ export default function OgImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 32, fontWeight: 800, letterSpacing: 4 }}>{EVENT.organizer.toUpperCase()} PRESENTS</div>
+        <div style={{ display: "flex", fontSize: 32, fontWeight: 800, letterSpacing: 4 }}>PRE-ORDER YOUR CHAMPAGNE</div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 128, fontWeight: 900, lineHeight: 0.9 }}>
           <div style={{ display: "flex" }}>
             THE&nbsp;<span style={{ color: "#b6ff1a" }}>2027</span>

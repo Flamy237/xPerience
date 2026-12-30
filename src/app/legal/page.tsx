@@ -14,7 +14,7 @@ export default function Legal() {
         <p><strong>Contact:</strong> {LEGAL.contact}</p>
         <p><strong>Website built by:</strong> Itech Services</p>
         <p><strong>Hosting:</strong> {LEGAL.hostingProvider}</p>
-        <p><strong>Ticketing and payments:</strong> handled by Eventbrite. No payment information is collected or stored on this website.</p>
+        <p><strong>Payments:</strong> no payment information is collected or stored on this website. Online pre-orders are not open yet.</p>
         <p>Artist names, photos and the event poster are used with the permission of their owners.</p>
       </div>
     </main>
