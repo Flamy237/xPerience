@@ -17,9 +17,9 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#d7261e",
+          background: "#c4453d",
           padding: 64,
-          color: "white",
+          color: "#ffffff",
           fontFamily: "sans-serif",
         }}
       >
@@ -30,7 +30,7 @@ export default function OgImage() {
           </div>
           <div style={{ display: "flex" }}>TAKE OVER</div>
         </div>
-        <div style={{ display: "flex", fontSize: 36, fontWeight: 700, background: "#0b1b3f", padding: "12px 24px", alignSelf: "flex-start" }}>
+        <div style={{ display: "flex", fontSize: 36, fontWeight: 700, color: "#fbf8f1", background: "#0b1b3f", padding: "12px 24px", alignSelf: "flex-start" }}>
           JAN 1, 2027 · 8 PM · GUVNOR LOUNGE, OTTAWA
         </div>
       </div>

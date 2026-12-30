@@ -6,7 +6,7 @@ import "./globals.css";
 const bangers = Bangers({ variable: "--font-bangers", weight: "400", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
-const description = `Pre-order your champagne for ${EVENT.name}: ${EVENT.dateLabel}, ${EVENT.timeLabel} at ${EVENT.venue.name}, ${fullAddress}. Use your promo code and skip the line.`;
+const description = `Explore the champagne menu for ${EVENT.name}: ${EVENT.dateLabel} at ${EVENT.venue.name}, ${fullAddress}. Check your promo code and return when online pre-orders open.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: EVENT.name, description },
 };
 
-export const viewport: Viewport = { themeColor: "#d7261e" };
+export const viewport: Viewport = { themeColor: "#c4453d" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

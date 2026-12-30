@@ -11,10 +11,10 @@ export default function Legal() {
       <h1 className="comic mt-6 text-5xl">Legal notice</h1>
       <div className="panel mt-8 space-y-4 bg-cream p-6 text-navy">
         <p><strong>Event organizer:</strong> {LEGAL.company}</p>
-        <p><strong>Contact:</strong> {LEGAL.contact}</p>
+        {LEGAL.contact && <p><strong>Contact:</strong> {LEGAL.contact}</p>}
         <p><strong>Website built by:</strong> Itech Services</p>
         <p><strong>Hosting:</strong> {LEGAL.hostingProvider}</p>
-        <p><strong>Payments:</strong> no payment information is collected or stored on this website. Online pre-orders are not open yet.</p>
+        <p><strong>Payments:</strong> online pre-orders are not active yet. This website does not collect or store payment-card details.</p>
         <p>Artist names, photos and the event poster are used with the permission of their owners.</p>
       </div>
     </main>

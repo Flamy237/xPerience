@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
-/* Couleurs de l'affiche : rouge, blanc, vert vif, bleu nuit */
+/* Palette de l'affiche : rouge, blanc, vert vif et bleu nuit. */
 @theme {
-  --color-poster-red: #d7261e;
-  --color-poster-red-dark: #a91912;
+  --color-poster-red: #c4453d;
+  --color-poster-red-dark: #a53832;
   --color-lime: #b6ff1a;
   --color-navy: #0b1b3f;
-  --color-cream: #fff8ec;
+  --color-cream: #fbf8f1;
+  --color-sand: #f1eee6;
   --font-display: var(--font-bangers), "Impact", "Arial Black", sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
 }
 
 body {
-  background: var(--color-poster-red);
-  color: #fff;
+  background: var(--color-cream);
+  color: var(--color-navy);
   font-family: var(--font-sans);
 }
 
@@ -27,9 +29,7 @@ body {
   letter-spacing: 0.02em;
   line-height: 0.95;
   text-transform: uppercase;
-  -webkit-text-stroke: 2px var(--color-navy);
-  paint-order: stroke fill;
-  text-shadow: 4px 4px 0 var(--color-navy);
+  text-shadow: 2px 2px 0 rgb(11 27 63 / 12%);
 }
 
 /* Trame de points discrète */
@@ -40,7 +40,7 @@ body {
 
 .panel {
   border: 3px solid var(--color-navy);
-  box-shadow: 6px 6px 0 var(--color-navy);
+  box-shadow: 4px 4px 0 rgb(11 27 63 / 85%);
 }
 
 .btn-ticket {
@@ -72,9 +72,296 @@ body {
   pointer-events: none;
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headline-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glow-drift {
+  from { transform: translate3d(-2%, 1%, 0) scale(0.98); }
+  to { transform: translate3d(2%, -1%, 0) scale(1.04); }
+}
+
+@keyframes summary-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes quantity-pop {
+  50% { transform: scale(1.25); }
+}
+
+.hero > * {
+  animation: rise-in 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero {
+  isolation: isolate;
+  background-color: var(--color-poster-red);
+  color: var(--color-cream);
+}
+
+.hero::before {
+  position: absolute;
+  z-index: 0;
+  inset: -20%;
+  background: radial-gradient(ellipse at 50% 35%, rgb(255 255 255 / 13%), transparent 58%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero > h1 {
+  animation-name: headline-arrive;
+}
+
+.hero > :nth-child(2) { animation-delay: 80ms; }
+.hero > :nth-child(3) { animation-delay: 150ms; }
+.hero > :nth-child(4) { animation-delay: 220ms; }
+.hero > :nth-child(5) { animation-delay: 290ms; }
+.hero > :nth-child(6) { animation-delay: 360ms; }
+
+.hero h1 {
+  -webkit-text-stroke: 1.5px var(--color-navy);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--color-navy);
+}
+
+.quantity-stepper button {
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.menu-card,
+.pickup-card {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pickup-card {
+  border: 1px solid rgb(11 27 63 / 11%);
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 30px rgb(11 27 63 / 7%);
+}
+
+.pickup-step-number {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-lime);
+  border-radius: 50%;
+  background: white;
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.menu-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(11 27 63 / 14%);
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 36px rgb(11 27 63 / 8%);
+}
+
+.menu-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--color-poster-red);
+  content: "";
+}
+
+.promo-panel {
+  border: 1px solid rgb(11 27 63 / 14%);
+  border-left: 4px solid var(--color-lime);
+  border-radius: 0.75rem;
+  background: linear-gradient(125deg, white, var(--color-cream));
+  box-shadow: 0 18px 44px rgb(11 27 63 / 9%);
+}
+
+.preorder-notice {
+  border: 1px solid rgb(11 27 63 / 10%);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 75%);
+}
+
+.preorder-notice-mark {
+  width: 0.625rem;
+  height: 0.625rem;
+  flex: none;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-poster-red);
+  box-shadow: 0 0 0 4px rgb(196 69 61 / 12%);
+}
+
+.venue-card {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgb(11 27 63 / 10%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 18px 44px rgb(11 27 63 / 7%);
+}
+
+.venue-map {
+  border: 1px solid rgb(11 27 63 / 12%);
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 18px 44px rgb(11 27 63 / 9%);
+}
+
+.venue-map iframe {
+  display: block;
+}
+
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: glow-drift 12s ease-in-out infinite alternate;
+  }
+
+  .order-summary-enter {
+    animation: summary-arrive 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .promo-feedback {
+    animation: rise-in 260ms ease-out both;
+  }
+
+  .quantity-value {
+    animation: quantity-pop 220ms ease-out;
+  }
+
+  html.motion-ready .reveal-on-scroll {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0) scale(0.97);
+    filter: blur(3px);
+    transition:
+      opacity 760ms ease,
+      transform 860ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 680ms ease;
+  }
+
+  html.motion-ready .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+
+  html.motion-ready .menu-grid > :nth-child(odd).reveal-on-scroll {
+    transform: translate3d(-28px, 34px, 0) scale(0.97);
+  }
+
+  html.motion-ready .menu-grid > :nth-child(even).reveal-on-scroll {
+    transform: translate3d(28px, 34px, 0) scale(0.97);
+  }
+
+  html.motion-ready .menu-grid > .reveal-on-scroll.is-visible {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  html.motion-ready .venue-card.reveal-on-scroll {
+    transform: translate3d(-36px, 0, 0) scale(0.98);
+  }
+
+  html.motion-ready .venue-map.reveal-on-scroll {
+    transform: translate3d(36px, 0, 0) scale(0.98);
+  }
+
+  html.motion-ready .venue-card.reveal-on-scroll.is-visible,
+  html.motion-ready .venue-map.reveal-on-scroll.is-visible {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .menu-grid > :nth-child(2),
+  .pickup-grid > :nth-child(2) { transition-delay: 120ms; }
+  .menu-grid > :nth-child(3),
+  .pickup-grid > :nth-child(3) { transition-delay: 240ms; }
+  .menu-grid > :nth-child(4),
+  .pickup-grid > :nth-child(4) { transition-delay: 360ms; }
+  .menu-grid > :nth-child(5) { transition-delay: 480ms; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .quantity-stepper button:hover:not(:disabled) {
+    transform: scale(1.08);
+  }
+
+  .quantity-stepper button:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  .menu-card:hover,
+  .pickup-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgb(11 27 63 / 14%);
+  }
+
+  html.motion-ready .menu-card.reveal-on-scroll.is-visible:hover,
+  html.motion-ready .pickup-card.reveal-on-scroll.is-visible:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgb(11 27 63 / 14%);
+    transition-delay: 0ms;
+    filter: none;
+  }
+}
+
+button,
+input {
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-poster-red);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
