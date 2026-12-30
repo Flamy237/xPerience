@@ -9,7 +9,7 @@ La version complète (billets Eventbrite, codes promo en base, espace admin) se 
 ## Ce que fait la page
 
 - **Accueil :** titre, date, lieu, compte à rebours, bouton vers la carte (et vers Eventbrite si le lien est renseigné).
-- **Musique :** une boucle originale de 10 secondes, jouée par le navigateur (aucun fichier audio, aucun droit à payer). Elle démarre seulement avec le bouton « Music » en haut à droite. Elle se coupe si on change d'onglet.
+- **Musique :** un extrait de « Business » (Vybz Kartel), dans `public/music.m4a`, joué en boucle dès l'ouverture. Si le navigateur bloque le son, il part au premier clic, toucher ou appui sur une touche. Le bouton en haut à droite le coupe, et ce choix est retenu pour les visites suivantes. La musique se met en pause si on change d'onglet. Pour changer d'extrait, remplacer le fichier et ajuster `LOOP` et `PAD` dans `src/components/MusicPlayer.tsx`.
 - **Carte du champagne :** prix au verre et à la bouteille. Le code promo s'applique à toute la carte et affiche l'ancien et le nouveau prix. Un code en `$` retire ce montant sur chaque verre ou bouteille.
 - **Paiement :** pas encore branché. Le bouton affiche « Checkout opens soon » (`PAYMENT_ENABLED` dans `src/content/event.ts`). Si `CONTACT.whatsapp` ou `CONTACT.email` est rempli, le panier propose d'envoyer la demande de réservation par ce canal.
 - **Retrait à la soirée :** les 4 étapes expliquées sur la page (voir plus bas).

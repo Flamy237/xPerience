@@ -16,6 +16,7 @@ export default function Privacy() {
             <p>Online pre-orders and payments are not active yet. This website does not collect or store payment-card details. This notice will be updated when checkout is configured.</p>
             <p>When you check a promo code, the code is sent to our server for validation and is not stored. Temporary in-memory data is used to limit repeated attempts.</p>
             <p>We do not use advertising cookies or trackers. The map is provided by Google Maps, which may set its own cookies.</p>
+            <p>If you turn the music off, that choice is saved in your browser so the music stays off next time. It is not sent to us.</p>
             {LEGAL.contact && <p>Questions: {LEGAL.contact}</p>}
           </div>
         </div>
