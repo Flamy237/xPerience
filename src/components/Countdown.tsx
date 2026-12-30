@@ -22,27 +22,25 @@ export default function Countdown({ target }: { target: string }) {
   }, []);
 
   if (now !== null && now >= end) {
-    return <p className="comic text-3xl text-lime">It&apos;s on right now!</p>;
+    return <span>On now</span>;
   }
 
   const p = parts(now === null ? 0 : end - now);
   const items: [number, string][] = [
-    [p.days, "Days"],
-    [p.hours, "Hours"],
-    [p.minutes, "Min"],
-    [p.seconds, "Sec"],
+    [p.days, p.days === 1 ? "day" : "days"],
+    [p.hours, "h"],
+    [p.minutes, "min"],
+    [p.seconds, "s"],
   ];
 
   return (
-    <div className="flex gap-2 sm:gap-3" aria-label="Countdown to the party" role="timer">
-      {items.map(([v, label]) => (
-        <div key={label} className="panel min-w-16 bg-navy px-2 py-2 text-center sm:min-w-20">
-          <div className="font-display text-3xl tabular-nums text-lime sm:text-4xl" suppressHydrationWarning>
-            {now === null ? "--" : String(v).padStart(2, "0")}
-          </div>
-          <div className="text-[0.65rem] font-bold uppercase tracking-widest text-white/80">{label}</div>
-        </div>
+    <span className="inline-flex gap-x-3 tabular-nums" aria-label="Countdown to the party" role="timer">
+      {items.map(([v, label], i) => (
+        <span key={i} className="whitespace-nowrap">
+          <span key={v} className="tick inline-block">{now === null ? "--" : String(v).padStart(2, "0")}</span>
+          <span className="ml-1 font-normal">{label}</span>
+        </span>
       ))}
-    </div>
+    </span>
   );
 }

@@ -4,16 +4,30 @@ Page simple pour la soirée « The 2027 Take Over » (Xperience), le 1er janvier
 Elle pousse les invités à précommander un verre ou une bouteille de champagne avec un code promo.
 
 **Technique :** Next.js 16, sans base de données, hébergé sur Vercel.
-La version complète (billets Eventbrite, codes promo en base, espace admin) est gardée sur la branche `version-complete`.
+La version complète (billets Eventbrite, codes promo en base, espace admin) se retrouve dans l'historique, au commit `47715e5`.
 
 ## Ce que fait la page
 
 - **Accueil :** titre, date, lieu, compte à rebours, bouton vers la carte (et vers Eventbrite si le lien est renseigné).
-- **Musique :** une boucle originale de 10 secondes, jouée par le navigateur (aucun fichier audio, aucun droit à payer). Elle démarre avec le bouton « Play » en haut à droite, car les navigateurs bloquent le son au chargement. Elle se coupe si on change d'onglet.
-- **Carte du champagne :** prix au verre et à la bouteille. Le code promo s'applique à toute la carte et affiche l'ancien et le nouveau prix.
-- **Paiement :** pas encore branché. Les boutons affichent « Coming soon » (`PAYMENT_ENABLED` dans `src/content/event.ts`).
+- **Musique :** une boucle originale de 10 secondes, jouée par le navigateur (aucun fichier audio, aucun droit à payer). Elle démarre seulement avec le bouton « Music » en haut à droite. Elle se coupe si on change d'onglet.
+- **Carte du champagne :** prix au verre et à la bouteille. Le code promo s'applique à toute la carte et affiche l'ancien et le nouveau prix. Un code en `$` retire ce montant sur chaque verre ou bouteille.
+- **Paiement :** pas encore branché. Le bouton affiche « Checkout opens soon » (`PAYMENT_ENABLED` dans `src/content/event.ts`). Si `CONTACT.whatsapp` ou `CONTACT.email` est rempli, le panier propose d'envoyer la demande de réservation par ce canal.
 - **Retrait à la soirée :** les 4 étapes expliquées sur la page (voir plus bas).
-- **Lien partageable** qui préremplit le code : `https://LE-SITE/?code=TAKEOVER2027#champagne`.
+- **Lien partageable** qui applique le code automatiquement : `https://LE-SITE/?code=TAKEOVER2027#champagne`.
+
+## Thème de l'affiche
+
+Le titre, le logo XP, la photo des artistes et le papier déchiré viennent de l'affiche officielle et sont dans `src/assets/event/`.
+Les vagues sur le rouge (`waves.svg`) reprennent le fond de l'affiche. `fade-x.webp` (ordinateur) et `fade-y.webp` (mobile) fondent le rouge dans la photo de champagne.
+Les couleurs (rouge, bleu nuit, vert) sont en haut de `src/app/globals.css`. Le vert ne sert que sur le bleu nuit : il est illisible sur blanc.
+Les prix des billets sont dans `TICKETS` (`src/content/event.ts`).
+L'image de partage est `src/app/opengraph-image.jpg`, à remplacer si la date ou le lieu change.
+
+## Photos
+
+Les photos sont de vraies photos sous licence libre (Wikimedia Commons), détourées quand il faut, dans `src/assets/bottles/`.
+Les auteurs doivent rester cités : la liste est dans `src/content/bottles.ts` et s'affiche sur la page « Legal notice ».
+Pour changer une photo, modifier `PHOTOS` dans ce même fichier. Un champagne sans photo s'affiche sans image.
 
 ## À modifier
 
