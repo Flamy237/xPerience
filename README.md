@@ -35,6 +35,17 @@ Pour changer une photo, modifier `PHOTOS` dans ce même fichier. Un champagne sa
 - **Codes promo :** variable `PROMO_CODES`, par exemple `TAKEOVER2027:10%,BANZZ:5$` (`%` = pourcentage, `$` = montant fixe). Sans cette variable, seul `TAKEOVER2027` à 10 % fonctionne. Les codes sont vérifiés côté serveur, ils n'apparaissent pas dans le code de la page.
 - **Lien billets :** variable `NEXT_PUBLIC_EVENTBRITE_URL` (facultative).
 
+## Avant d'ouvrir les précommandes
+
+À vérifier avant de partager le lien du site :
+
+- [ ] **Carte :** remplacer les prix d'exemple de `MENU` (`src/content/event.ts`) par la vraie carte du Guvnor Lounge.
+- [ ] **Contact de réservation :** remplir `CONTACT.whatsapp` (chiffres seulement, format international) ou `CONTACT.email`, pour faire apparaître les boutons de réservation.
+- [ ] **Billets :** renseigner `NEXT_PUBLIC_EVENTBRITE_URL` dans Vercel.
+- [ ] **Codes promo :** renseigner `PROMO_CODES` dans Vercel avec les codes des promoteurs.
+- [ ] **Musique :** vérifier que l'organisateur a le droit de diffuser l'extrait sur un site public, ou le remplacer par une musique libre de droits.
+- [ ] **Mentions légales :** compléter le nom légal de l'organisateur et un contact (`LEGAL` dans `src/content/event.ts`).
+
 ## Retrait des commandes à la soirée
 
 Quand le paiement sera branché, la confirmation envoyée par e-mail contiendra un numéro de commande et un QR code.
