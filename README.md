@@ -52,6 +52,23 @@ Quand le paiement sera branché, la confirmation envoyée par e-mail contiendra 
 À la soirée, un comptoir « Pre-order » au bar : l'invité montre son QR code et une pièce d'identité au même nom (19 ans minimum en Ontario).
 Le barman vérifie la commande sur la liste des paiements, la coche et sert. Les bouteilles arrivent avec seau et verres. Retrait possible jusqu'à 1 h.
 
+## Structure du projet
+
+| Fichier ou dossier | Rôle |
+|---|---|
+| `src/app/page.tsx` | La page d'accueil : titre, compte à rebours, carte du champagne, retrait, lieu |
+| `src/app/api/promo/route.ts` | Vérifie un code promo côté serveur (codes lus dans `PROMO_CODES`) |
+| `src/app/legal`, `src/app/privacy` | Mentions légales et confidentialité |
+| `src/components/Menu.tsx` | Carte, panier, code promo et boutons de réservation |
+| `src/components/MusicPlayer.tsx` | Musique en boucle et bouton pour la couper |
+| `src/components/Countdown.tsx` | Compte à rebours jusqu'au 1er janvier 20 h (heure d'Ottawa) |
+| `src/components/Bubbles.tsx`, `ScrollReveal.tsx`, `PageFade.tsx` | Animations (bulles, apparition au défilement, fondu d'entrée) |
+| `src/content/event.ts` | Tous les textes, la carte, les prix, le contact et les réglages |
+| `src/content/bottles.ts` | Photos des bouteilles et crédits des auteurs |
+| `src/lib/promo.ts` | Calcul des réductions, testé dans `tests/promo.test.ts` |
+| `src/assets/` | Images de l'affiche et des bouteilles |
+| `public/music.m4a` | L'extrait musical |
+
 ## Lancer en local
 
 ```bash
