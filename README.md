@@ -52,6 +52,15 @@ Quand le paiement sera branché, la confirmation envoyée par e-mail contiendra 
 À la soirée, un comptoir « Pre-order » au bar : l'invité montre son QR code et une pièce d'identité au même nom (19 ans minimum en Ontario).
 Le barman vérifie la commande sur la liste des paiements, la coche et sert. Les bouteilles arrivent avec seau et verres. Retrait possible jusqu'à 1 h.
 
+## Référencement et partage
+
+- **Titre et description :** définis dans `src/app/layout.tsx`, à partir des infos de `src/content/event.ts`. Ils servent à Google et aux aperçus de lien.
+- **Aperçu sur WhatsApp, Facebook et Instagram :** l'image est `src/app/opengraph-image.jpg` et son texte alternatif `src/app/opengraph-image.alt.txt`. Les remplacer ensemble si la date ou le lieu change.
+- **Données structurées « Event » :** générées dans `src/app/page.tsx` (date, lieu, organisateur), pour que Google reconnaisse la soirée.
+- **robots.txt et sitemap.xml :** créés par `src/app/robots.ts` et `src/app/sitemap.ts`. La route `/api` est exclue des moteurs de recherche.
+- **Adresse du site :** tout part de `NEXT_PUBLIC_SITE_URL`. Sans cette variable, le site prend le domaine de production fourni par Vercel. La mettre à jour quand le nom de domaine est branché.
+- **Vérifier un aperçu :** coller le lien du site dans le débogueur de partage de Facebook, qui affiche l'image et le texte que verront les invités.
+
 ## Structure du projet
 
 | Fichier ou dossier | Rôle |
